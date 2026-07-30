@@ -43,6 +43,7 @@ from sam3.sam.prompt_encoder import PositionEmbeddingRandom, PromptEncoder
 from sam3.sam.transformer import TwoWayTransformer
 from timm.models.layers import trunc_normal_
 
+logger = logging.getLogger(__name__)
 
 # a large negative value as a placeholder score for missing objects
 NO_OBJ_SCORE = -1024.0
@@ -275,7 +276,7 @@ class VideoTrackingMultiplex(nn.Module):
             )
             if dynamic_multimask_via_stability:
                 sam_mask_decoder_extra_args["dynamic_multimask_via_stability"] = False
-                print(
+                logger.debug(
                     "dynamic_multimask_via_stability is reset to False in the multiplex model"
                 )
 

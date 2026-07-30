@@ -1,3 +1,4 @@
+import os
 from collections import defaultdict
 from functools import reduce
 from typing import Dict
@@ -346,7 +347,9 @@ class Sam3MultiplexTracking(Sam3MultiplexBase):
         postprocess_yield_list = []
 
         for frame_idx in tqdm(
-            processing_order, desc="propagate_in_video", disable=self.rank > 0
+            processing_order,
+            desc="propagate_in_video",
+            disable=self.rank > 0 or os.environ.get("SAM3_DISABLE_TQDM") == "1",
         ):
             out = self._run_single_frame_inference(
                 inference_state,
@@ -1930,7 +1933,9 @@ class Sam3MultiplexTrackingProd(Sam3MultiplexTracking):
         unconfirmed_status_delay = self.masklet_confirmation_consecutive_det_thresh - 1
 
         for frame_idx in tqdm(
-            processing_order, desc="propagate_in_video", disable=self.rank > 0
+            processing_order,
+            desc="propagate_in_video",
+            disable=self.rank > 0 or os.environ.get("SAM3_DISABLE_TQDM") == "1",
         ):
             out = self._run_single_frame_inference(
                 inference_state,

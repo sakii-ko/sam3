@@ -1117,8 +1117,13 @@ def build_sam3_multiplex_video_predictor(
     from sam3.model.sam3_multiplex_video_predictor import Sam3MultiplexVideoPredictor
 
     # Build tracker
+    # The merged SAM 3.1 checkpoint is scoped to the assembled demo model
+    # (``tracker.*`` + ``detector.*``). Loading it into the tracker-only model
+    # here cannot match those keys and only reads the multi-GiB file twice,
+    # initializes nothing, and prints thousands of expected mismatches. The
+    # complete checkpoint is loaded once into ``demo_model`` below.
     tracker_model = build_sam3_multiplex_video_model(
-        checkpoint_path=checkpoint_path,
+        checkpoint_path=None,
         load_from_HF=False,
         multiplex_count=multiplex_count,
         use_fa3=use_fa3,
